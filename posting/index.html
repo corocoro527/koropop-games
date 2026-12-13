@@ -125,7 +125,7 @@
 <label class="consent"><input type="checkbox" id="agree" required><span><a href="privacy.html" target="_blank" rel="noopener" style="text-decoration:underline;color:#d97625">プライバシーポリシー</a>を確認し、入力内容を問い合わせ対応のためにメールで送信することに同意します。</span></label>
 <button class="btn submit" type="submit">メールアプリを開いて送信する →</button>
 <p class="formnote">送信ボタンを押すと、お使いの端末のメールアプリが開きます。宛先・本文を確認して送信してください。入力内容はこのサイトのサーバーには保存されません。</p>
-<div class="status" id="formStatus" role="status" aria-live="polite"></div>
+<div class="status" id="formStatus" role="status" aria-live="polite"><p id="formStatusText" style="margin:0 0 9px">メールアプリを開きます。開かない場合は、下の本文をコピーしてメールでお送りください。</p><label for="mailFallback" style="display:block;font-weight:800;margin:8px 0 5px">メール本文（手動送信用）</label><textarea id="mailFallback" readonly style="width:100%;min-height:150px;padding:10px;border:1px solid #c9ded4;border-radius:8px;background:#fff;color:#17263a;font:12px/1.6 monospace"></textarea><button type="button" id="copyMailFallback" style="margin-top:9px;border:0;border-radius:999px;background:#287a62;color:#fff;padding:9px 15px;font-weight:800;cursor:pointer">本文をコピーする</button></div>
 </form>
 </div></div></section>
 </main>
@@ -145,7 +145,7 @@ document.getElementById('quoteForm').addEventListener('submit',e=>{
  const subject='【まちとどけ】ポスティングのお見積り相談';
  const body='まちとどけへのお問い合わせです。\n\n'+rows.join('\n')+'\n\nプライバシーポリシーに同意しました。';
  const mailto='mailto:koropop.labs@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
- const status=document.getElementById('formStatus');status.style.display='block';status.textContent='メールアプリを開きます。宛先・内容をご確認のうえ、送信してください。メールアプリが開かない場合は koropop.labs@gmail.com へ直接ご連絡ください。';
+ const status=document.getElementById('formStatus');status.style.display='block';document.getElementById('formStatusText').textContent='メールアプリを開きます。宛先・内容をご確認のうえ送信してください。開かない場合は、下の本文をコピーしてメールでお送りください。';const fallback=document.getElementById('mailFallback');fallback.value='宛先：koropop.labs@gmail.com\\n件名：'+subject+'\\n\\n'+body;const copyBtn=document.getElementById('copyMailFallback');copyBtn.textContent='本文をコピーする';copyBtn.onclick=async()=>{try{await navigator.clipboard.writeText(fallback.value);copyBtn.textContent='コピーしました';}catch(err){fallback.focus();fallback.select();copyBtn.textContent='本文を選択しました。コピーしてください';}};
  window.location.href=mailto;
 });
 </script>
